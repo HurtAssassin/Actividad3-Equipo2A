@@ -1,0 +1,140 @@
+#!/bin/bash
+set -e
+
+exec > >(tee /var/log/user-data.log | logger -t user-data ) 2>&1
+
+echo "=== Updating system ==="
+dnf update -y
+
+echo "=== Removing potential Node conflicts ==="
+dnf remove -y nodejs npm nsolid || true
+dnf autoremove -y
+dnf clean all
+
+echo "=== Installing base packages ==="
+dnf install -y git nginx
+
+echo "=== Installing Node.js 20 ==="
+curl -fsSL https://rpm.nodesource.com/setup_20.x | bash -
+dnf install -y nodejs
+
+echo "=== Verifying Node and npm ==="
+node -v
+npm -v
+
+echo "=== Starting Nginx ==="
+systemctl enable nginx
+systemctl start nginx
+
+echo "=== Installing Angular CLI and PM2 ==="
+npm install -g @angular/cli pm2
+
+APP_DIR="/home/ec2-user/Mean-stack-CRUD-example"
+
+echo "=== Cloning repository ==="
+if [ -d "$APP_DIR/.git" ]; then
+  su - ec2-user -c "cd $APP_DIR && git pull"
+else
+  su - ec2-user -c "git clone https://github.com/ChavaMS/Mean-stack-CRUD-example.git $APP_DIR"
+fi
+chown -R ec2-user:ec2-user "$APP_DIR"
+
+echo "=== Installing backend dependencies ==="
+su - ec2-user -c "cd $APP_DIR/backend && npm install"
+
+echo "=== Writing backend .env ==="
+cat <<EOF > "$APP_DIR/backend/.env"
+DB_URL=mongodb://${mongo_private_ip}:27017/demo_db
+EOF
+chown ec2-user:ec2-user "$APP_DIR/backend/.env"
+
+echo "=== Starting backend with PM2 (ec2-user) ==="
+su - ec2-user -c "cd $APP_DIR/backend && pm2 start server.js --name backend"
+su - ec2-user -c "pm2 save"
+pm2 startup systemd -u ec2-user --hp /home/ec2-user
+
+echo "=== Configuring Nginx reverse proxy ==="
+cat <<'EOF' > /etc/nginx/conf.d/mean-app.conf
+server {
+  listen 80;
+  server_name _;
+
+  root /usr/share/nginx/html;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  location /api/ {
+    proxy_pass http://127.0.0.1:3000/;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+EOF
+rm -f /etc/nginx/conf.d/default.conf
+
+echo "=== Building frontend ==="
+su - ec2-user -c "cd $APP_DIR/frontend && npm install"
+su - ec2-user -c "cd $APP_DIR/frontend && ng build"
+
+echo "=== Publishing frontend to Nginx ==="
+rm -rf /usr/share/nginx/html/*
+if [ -f "$APP_DIR/frontend/dist/index.html" ]; then
+  cp -r "$APP_DIR/frontend/dist/"* /usr/share/nginx/html/
+else
+  DIST_SUBDIR="$(ls -1 "$APP_DIR/frontend/dist" | head -n 1)"
+  cp -r "$APP_DIR/frontend/dist/$DIST_SUBDIR/"* /usr/share/nginx/html/
+fi
+
+echo "=== Rendering env.js from instance metadata ==="
+cat <<'EOF' > /usr/local/bin/render-env.sh
+#!/bin/bash
+set -e
+
+TOKEN="$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600" || true)"
+if [ -n "$TOKEN" ]; then
+  PUBLIC_IP="$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4 || true)"
+else
+  PUBLIC_IP=""
+fi
+
+if [ -n "$PUBLIC_IP" ]; then
+  API_URL="http://$PUBLIC_IP/api"
+else
+  API_URL="/api"
+fi
+
+mkdir -p /usr/share/nginx/html/assets
+cat <<EOT > /usr/share/nginx/html/assets/env.js
+window.__env = window.__env || {};
+window.__env.apiUrl = "$API_URL";
+EOT
+EOF
+chmod +x /usr/local/bin/render-env.sh
+
+cat <<'EOF' > /etc/systemd/system/render-env.service
+[Unit]
+Description=Render Angular env.js from instance metadata
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/render-env.sh
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable render-env.service
+systemctl start render-env.service
+
+systemctl restart nginx
+
+echo "=== Deploy completed ==="

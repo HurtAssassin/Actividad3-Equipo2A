@@ -1,0 +1,12 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+
+# Variables sensibles
+terraform.tfvars
+
+# Carpetas temporales generadas por scripts
+Archivos/

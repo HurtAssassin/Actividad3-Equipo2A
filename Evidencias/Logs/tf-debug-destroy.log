@@ -1,0 +1,231 @@
+2026-01-25T18:38:34.185-0600 [INFO]  Terraform version: 1.14.3
+2026-01-25T18:38:34.195-0600 [INFO]  Go runtime version: go1.25.5
+2026-01-25T18:38:34.195-0600 [INFO]  CLI args: []string{"C:\\terraform\\terraform.exe", "destroy", "-auto-approve"}
+2026-01-25T18:38:34.198-0600 [INFO]  CLI command args: []string{"destroy", "-auto-approve"}
+2026-01-25T18:38:36.877-0600 [INFO]  backend/local: starting Apply operation
+2026-01-25T18:38:36.884-0600 [INFO]  provider: configuring client automatic mTLS
+2026-01-25T18:38:37.192-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: configuring server automatic mTLS: timestamp=2026-01-25T18:38:37.180-0600
+2026-01-25T18:38:38.402-0600 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.28.0/windows_386/terraform-provider-aws_v6.28.0_x5.exe id=23044
+2026-01-25T18:38:38.404-0600 [INFO]  provider: configuring client automatic mTLS
+2026-01-25T18:38:38.618-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: configuring server automatic mTLS: timestamp=2026-01-25T18:38:38.606-0600
+2026-01-25T18:38:38.910-0600 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.28.0/windows_386/terraform-provider-aws_v6.28.0_x5.exe id=27724
+2026-01-25T18:38:38.910-0600 [INFO]  backend/local: apply calling Plan
+2026-01-25T18:38:38.912-0600 [INFO]  provider: configuring client automatic mTLS
+2026-01-25T18:38:39.126-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: configuring server automatic mTLS: timestamp=2026-01-25T18:38:39.115-0600
+2026-01-25T18:38:39.388-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Retrieved credentials: tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=e1f7b28d-e0b6-a9a7-835b-00dd7ed2f47f @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.70/logging/tf_logger.go:39 @module=aws.aws-base tf_rpc=ConfigureProvider tf_aws.credentials_source="SharedConfigCredentials: C:\Users\Ricardo\.aws\credentials" tf_mux_provider="*schema.GRPCProviderServer" timestamp=2026-01-25T18:38:39.388-0600
+2026-01-25T18:38:39.860-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Retrieved caller identity from STS: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.70/logging/tf_logger.go:39 @module=aws.aws-base tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=e1f7b28d-e0b6-a9a7-835b-00dd7ed2f47f tf_rpc=ConfigureProvider tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2026-01-25T18:38:39.860-0600
+2026-01-25T18:38:40.721-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_eip.nat_eip, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:41.539-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_vpc.main, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .enable_dns_support: planned value cty.True for a non-computed attribute
+      - .assign_generated_ipv6_cidr_block: planned value cty.False for a non-computed attribute
+      - .ipv6_netmask_length: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .instance_tenancy: planned value cty.StringVal("default") for a non-computed attribute
+      - .ipv6_ipam_pool_id: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:41.757-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_subnet.private_b, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .enable_dns64: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_a_record_on_launch: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_aaaa_record_on_launch: planned value cty.False for a non-computed attribute
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+      - .ipv6_cidr_block: planned value cty.StringVal("") for a non-computed attribute
+      - .map_customer_owned_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .ipv6_native: planned value cty.False for a non-computed attribute
+      - .map_public_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .enable_lni_at_device_index: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .outpost_arn: planned value cty.StringVal("") for a non-computed attribute
+      - .assign_ipv6_address_on_creation: planned value cty.False for a non-computed attribute
+2026-01-25T18:38:41.975-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_subnet.private_a, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .assign_ipv6_address_on_creation: planned value cty.False for a non-computed attribute
+      - .enable_dns64: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_a_record_on_launch: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_aaaa_record_on_launch: planned value cty.False for a non-computed attribute
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+      - .ipv6_cidr_block: planned value cty.StringVal("") for a non-computed attribute
+      - .map_customer_owned_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .ipv6_native: planned value cty.False for a non-computed attribute
+      - .map_public_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .enable_lni_at_device_index: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .outpost_arn: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:42.022-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_subnet.public_a, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+      - .ipv6_cidr_block: planned value cty.StringVal("") for a non-computed attribute
+      - .map_customer_owned_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .ipv6_native: planned value cty.False for a non-computed attribute
+      - .enable_lni_at_device_index: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .outpost_arn: planned value cty.StringVal("") for a non-computed attribute
+      - .assign_ipv6_address_on_creation: planned value cty.False for a non-computed attribute
+      - .enable_dns64: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_a_record_on_launch: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_aaaa_record_on_launch: planned value cty.False for a non-computed attribute
+2026-01-25T18:38:42.046-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_security_group.alb_sg, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .description: planned value cty.StringVal("Managed by Terraform") for a non-computed attribute
+      - .revoke_rules_on_delete: planned value cty.False for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+2026-01-25T18:38:42.113-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_subnet.public_b, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .enable_lni_at_device_index: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .outpost_arn: planned value cty.StringVal("") for a non-computed attribute
+      - .assign_ipv6_address_on_creation: planned value cty.False for a non-computed attribute
+      - .enable_dns64: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_a_record_on_launch: planned value cty.False for a non-computed attribute
+      - .enable_resource_name_dns_aaaa_record_on_launch: planned value cty.False for a non-computed attribute
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+      - .ipv6_cidr_block: planned value cty.StringVal("") for a non-computed attribute
+      - .map_customer_owned_ip_on_launch: planned value cty.False for a non-computed attribute
+      - .ipv6_native: planned value cty.False for a non-computed attribute
+2026-01-25T18:38:42.176-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_nat_gateway.nat, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .connectivity_type: planned value cty.StringVal("public") for a non-computed attribute
+2026-01-25T18:38:42.203-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_route_table_association.public_a_assoc, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .gateway_id: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:42.233-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_security_group.app_sg, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .description: planned value cty.StringVal("Managed by Terraform") for a non-computed attribute
+      - .revoke_rules_on_delete: planned value cty.False for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+      - .ingress: planned value cty.SetVal([]cty.Value{cty.ObjectVal(map[string]cty.Value{"cidr_blocks":cty.ListVal([]cty.Value{cty.StringVal("0.0.0.0/32")}), "description":cty.StringVal(""), "from_port":cty.NumberIntVal(22), "ipv6_cidr_blocks":cty.ListValEmpty(cty.String), "prefix_list_ids":cty.ListValEmpty(cty.String), "protocol":cty.StringVal("tcp"), "security_groups":cty.SetValEmpty(cty.String), "self":cty.False, "to_port":cty.NumberIntVal(22)}), cty.ObjectVal(map[string]cty.Value{"cidr_blocks":cty.ListValEmpty(cty.String), "description":cty.NullVal(cty.String), "from_port":cty.NumberIntVal(80), "ipv6_cidr_blocks":cty.ListValEmpty(cty.String), "prefix_list_ids":cty.ListValEmpty(cty.String), "protocol":cty.StringVal("tcp"), "security_groups":cty.SetVal([]cty.Value{cty.StringVal("sg-0f0cfbed19242a8bf")}), "self":cty.False, "to_port":cty.NumberIntVal(80)})}) does not match config value cty.SetVal([]cty.Value{cty.ObjectVal(map[string]cty.Value{"cidr_blocks":cty.ListVal([]cty.Value{cty.StringVal("0.0.0.0/32")}), "description":cty.NullVal(cty.String), "from_port":cty.NumberIntVal(22), "ipv6_cidr_blocks":cty.NullVal(cty.List(cty.String)), "prefix_list_ids":cty.NullVal(cty.List(cty.String)), "protocol":cty.StringVal("tcp"), "security_groups":cty.NullVal(cty.Set(cty.String)), "self":cty.NullVal(cty.Bool), "to_port":cty.NumberIntVal(22)}), cty.ObjectVal(map[string]cty.Value{"cidr_blocks":cty.NullVal(cty.List(cty.String)), "description":cty.NullVal(cty.String), "from_port":cty.NumberIntVal(80), "ipv6_cidr_blocks":cty.NullVal(cty.List(cty.String)), "prefix_list_ids":cty.NullVal(cty.List(cty.String)), "protocol":cty.StringVal("tcp"), "security_groups":cty.SetVal([]cty.Value{cty.StringVal("sg-0f0cfbed19242a8bf")}), "self":cty.NullVal(cty.Bool), "to_port":cty.NumberIntVal(80)})}) nor prior value cty.SetVal([]cty.Value{cty.ObjectVal(map[string]cty.Value{"cidr_blocks":cty.ListVal([]cty.Value{cty.StringVal("0.0.0.0/0")}), "description":cty.StringVal(""), "from_port":cty.NumberIntVal(22), "ipv6_cidr_blocks":cty.ListValEmpty(cty.String), "prefix_list_ids":cty.ListValEmpty(cty.String), "protocol":cty.StringVal("tcp"), "security_groups":cty.SetValEmpty(cty.String), "self":cty.False, "to_port":cty.NumberIntVal(22)}), cty.ObjectVal(map[string]cty.Value{"cidr_blocks":cty.ListValEmpty(cty.String), "description":cty.StringVal(""), "from_port":cty.NumberIntVal(80), "ipv6_cidr_blocks":cty.ListValEmpty(cty.String), "prefix_list_ids":cty.ListValEmpty(cty.String), "protocol":cty.StringVal("tcp"), "security_groups":cty.SetVal([]cty.Value{cty.StringVal("sg-0f0cfbed19242a8bf")}), "self":cty.False, "to_port":cty.NumberIntVal(80)})})
+2026-01-25T18:38:42.280-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_route_table_association.public_b_assoc, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .gateway_id: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:42.411-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_security_group.mongo_sg, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .description: planned value cty.StringVal("Managed by Terraform") for a non-computed attribute
+      - .revoke_rules_on_delete: planned value cty.False for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+2026-01-25T18:38:42.504-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_route_table_association.private_a_assoc, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .gateway_id: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:42.506-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_route_table_association.private_b_assoc, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .gateway_id: planned value cty.StringVal("") for a non-computed attribute
+2026-01-25T18:38:42.592-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_lb_target_group.mean_tg, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .slow_start: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+      - .lambda_multi_value_headers_enabled: planned value cty.False for a non-computed attribute
+      - .deregistration_delay: planned value cty.StringVal("300") for a non-computed attribute
+      - .proxy_protocol_v2: planned value cty.False for a non-computed attribute
+      - .target_control_port: planned value cty.NumberIntVal(0) for a non-computed attribute
+      - .target_failover: block count in plan (1) disagrees with count in config (0)
+      - .target_group_health: block count in plan (1) disagrees with count in config (0)
+      - .target_health_state: block count in plan (1) disagrees with count in config (0)
+      - .health_check[0].port: planned value cty.StringVal("traffic-port") for a non-computed attribute
+      - .health_check[0].enabled: planned value cty.True for a non-computed attribute
+      - .stickiness: block count in plan (1) disagrees with count in config (0)
+2026-01-25T18:38:42.839-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_lb.mean_alb, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .preserve_host_header: planned value cty.False for a non-computed attribute
+      - .xff_header_processing_mode: planned value cty.StringVal("append") for a non-computed attribute
+      - .enable_waf_fail_open: planned value cty.False for a non-computed attribute
+      - .enable_tls_version_and_cipher_suite_headers: planned value cty.False for a non-computed attribute
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+      - .customer_owned_ipv4_pool: planned value cty.StringVal("") for a non-computed attribute
+      - .desync_mitigation_mode: planned value cty.StringVal("defensive") for a non-computed attribute
+      - .enable_zonal_shift: planned value cty.False for a non-computed attribute
+      - .client_keep_alive: planned value cty.NumberIntVal(3600) for a non-computed attribute
+      - .enable_http2: planned value cty.True for a non-computed attribute
+      - .enable_xff_client_port: planned value cty.False for a non-computed attribute
+      - .enable_cross_zone_load_balancing: planned value cty.True for a non-computed attribute
+      - .enable_deletion_protection: planned value cty.False for a non-computed attribute
+      - .drop_invalid_header_fields: planned value cty.False for a non-computed attribute
+      - .idle_timeout: planned value cty.NumberIntVal(60) for a non-computed attribute
+      - .connection_logs: block count in plan (1) disagrees with count in config (0)
+      - .health_check_logs: block count in plan (1) disagrees with count in config (0)
+      - .access_logs: block count in plan (1) disagrees with count in config (0)
+2026-01-25T18:38:43.256-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_lb_listener.http, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .tags: planned value cty.MapValEmpty(cty.String) for a non-computed attribute
+2026-01-25T18:38:44.400-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_instance.app, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .source_dest_check: planned value cty.True for a non-computed attribute
+      - .user_data_replace_on_change: planned value cty.False for a non-computed attribute
+      - .force_destroy: planned value cty.False for a non-computed attribute
+      - .get_password_data: planned value cty.False for a non-computed attribute
+      - .hibernation: planned value cty.False for a non-computed attribute
+      - .maintenance_options: block count in plan (1) disagrees with count in config (0)
+      - .primary_network_interface: block count in plan (1) disagrees with count in config (0)
+      - .private_dns_name_options: block count in plan (1) disagrees with count in config (0)
+      - .root_block_device: block count in plan (1) disagrees with count in config (0)
+      - .capacity_reservation_specification: block count in plan (1) disagrees with count in config (0)
+      - .cpu_options: block count in plan (1) disagrees with count in config (0)
+      - .credit_specification: block count in plan (1) disagrees with count in config (0)
+      - .enclave_options: block count in plan (1) disagrees with count in config (0)
+      - .metadata_options: block count in plan (1) disagrees with count in config (0)
+2026-01-25T18:38:44.587-0600 [WARN]  Provider "registry.terraform.io/hashicorp/aws" produced an invalid plan for aws_instance.mongo, but we are tolerating it because it is using the legacy plugin SDK.
+    The following problems may be the cause of any confusing errors from downstream operations:
+      - .source_dest_check: planned value cty.True for a non-computed attribute
+      - .user_data_replace_on_change: planned value cty.False for a non-computed attribute
+      - .force_destroy: planned value cty.False for a non-computed attribute
+      - .get_password_data: planned value cty.False for a non-computed attribute
+      - .hibernation: planned value cty.False for a non-computed attribute
+      - .maintenance_options: block count in plan (1) disagrees with count in config (0)
+      - .primary_network_interface: block count in plan (1) disagrees with count in config (0)
+      - .private_dns_name_options: block count in plan (1) disagrees with count in config (0)
+      - .root_block_device: block count in plan (1) disagrees with count in config (0)
+      - .capacity_reservation_specification: block count in plan (1) disagrees with count in config (0)
+      - .cpu_options: block count in plan (1) disagrees with count in config (0)
+      - .credit_specification: block count in plan (1) disagrees with count in config (0)
+      - .enclave_options: block count in plan (1) disagrees with count in config (0)
+      - .metadata_options: block count in plan (1) disagrees with count in config (0)
+2026-01-25T18:38:44.609-0600 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.28.0/windows_386/terraform-provider-aws_v6.28.0_x5.exe id=26672
+2026-01-25T18:38:44.618-0600 [INFO]  provider: configuring client automatic mTLS
+2026-01-25T18:38:44.830-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: configuring server automatic mTLS: timestamp=2026-01-25T18:38:44.819-0600
+2026-01-25T18:38:45.112-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Retrieved credentials: tf_rpc=ConfigureProvider @module=aws.aws-base tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=da210dca-6ebc-6dd3-734b-4afa323552fe @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.70/logging/tf_logger.go:39 tf_aws.credentials_source="SharedConfigCredentials: C:\Users\Ricardo\.aws\credentials" tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2026-01-25T18:38:45.112-0600
+2026-01-25T18:38:45.573-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Retrieved caller identity from STS: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.70/logging/tf_logger.go:39 @module=aws.aws-base tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=da210dca-6ebc-6dd3-734b-4afa323552fe tf_rpc=ConfigureProvider tf_provider_addr=registry.terraform.io/hashicorp/aws timestamp=2026-01-25T18:38:45.573-0600
+2026-01-25T18:38:45.616-0600 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.28.0/windows_386/terraform-provider-aws_v6.28.0_x5.exe id=16904
+2026-01-25T18:38:45.717-0600 [INFO]  backend/local: apply calling Apply
+2026-01-25T18:38:45.728-0600 [INFO]  provider: configuring client automatic mTLS
+2026-01-25T18:38:45.937-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: configuring server automatic mTLS: timestamp=2026-01-25T18:38:45.926-0600
+2026-01-25T18:38:46.191-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Retrieved credentials: @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.70/logging/tf_logger.go:39 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ConfigureProvider @module=aws.aws-base tf_aws.credentials_source="SharedConfigCredentials: C:\Users\Ricardo\.aws\credentials" tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=e7af5c88-641d-5c2a-8ac5-ee17a779fd32 timestamp=2026-01-25T18:38:46.191-0600
+2026-01-25T18:38:46.650-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Retrieved caller identity from STS: @module=aws.aws-base tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=e7af5c88-641d-5c2a-8ac5-ee17a779fd32 tf_rpc=ConfigureProvider @caller=github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.70/logging/tf_logger.go:39 tf_mux_provider="*schema.GRPCProviderServer" timestamp=2026-01-25T18:38:46.650-0600
+2026-01-25T18:38:46.663-0600 [INFO]  Starting apply for aws_route_table_association.public_b_assoc
+2026-01-25T18:38:46.663-0600 [INFO]  Starting apply for aws_route_table_association.private_b_assoc
+2026-01-25T18:38:46.663-0600 [INFO]  Starting apply for aws_route_table_association.private_a_assoc
+2026-01-25T18:38:46.663-0600 [INFO]  Starting apply for aws_route_table_association.public_a_assoc
+2026-01-25T18:38:46.663-0600 [INFO]  Starting apply for aws_lb_target_group_attachment.app_attach
+2026-01-25T18:38:46.664-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Route Table Association: rtbassoc-004f9bcdf9085bd8f
+2026-01-25T18:38:46.664-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Route Table Association: rtbassoc-0daecba1fdd7afb16
+2026-01-25T18:38:46.664-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Route Table Association: rtbassoc-02693c8791179eff9
+2026-01-25T18:38:46.664-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Route Table Association: rtbassoc-01518afda42a11fbe
+2026-01-25T18:38:46.664-0600 [INFO]  Starting apply for aws_lb_listener.http
+2026-01-25T18:38:46.664-0600 [INFO]  Starting apply for aws_instance.mongo
+2026-01-25T18:38:46.665-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting ELBv2 Listener: arn:aws:elasticloadbalancing:us-east-1:976705234334:listener/app/mean-alb/eb8c301a6463a99a/dba51aaa0e0d655d
+2026-01-25T18:38:47.188-0600 [INFO]  Starting apply for aws_instance.app
+2026-01-25T18:38:47.218-0600 [INFO]  Starting apply for aws_lb_target_group.mean_tg
+2026-01-25T18:38:47.219-0600 [INFO]  Starting apply for aws_lb.mean_alb
+2026-01-25T18:38:47.220-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting ELBv2 Load Balancer: arn:aws:elasticloadbalancing:us-east-1:976705234334:loadbalancer/app/mean-alb/eb8c301a6463a99a
+2026-01-25T18:38:47.473-0600 [INFO]  Starting apply for aws_subnet.private_a
+2026-01-25T18:38:47.473-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Subnet: @module=aws tf_aws.resource_attribute.id=subnet-04c6406d5fb9a529f tf_mux_provider="*schema.GRPCProviderServer" @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_subnet.go:333 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_req_id=8f0f4518-be12-f626-900b-0fb7284adbb5 tf_resource_type=aws_subnet tf_rpc=ApplyResourceChange timestamp=2026-01-25T18:38:47.473-0600
+2026-01-25T18:38:47.495-0600 [INFO]  Starting apply for aws_route_table.public_rt
+2026-01-25T18:38:47.615-0600 [INFO]  Starting apply for aws_route_table.private_rt
+2026-01-25T18:38:47.616-0600 [INFO]  Starting apply for aws_subnet.private_b
+2026-01-25T18:38:47.616-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Subnet: tf_rpc=ApplyResourceChange @module=aws tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=7592b7ee-5868-71ec-4f6d-8eb503da30b5 @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_subnet.go:333 tf_aws.resource_attribute.id=subnet-08202a736b2e0c127 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_resource_type=aws_subnet timestamp=2026-01-25T18:38:47.616-0600
+2026-01-25T18:38:47.660-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Route Table: rtb-0ba526109718db1de
+2026-01-25T18:38:47.780-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Route Table: rtb-0168a6b5099b6a102
+2026-01-25T18:38:48.500-0600 [INFO]  Starting apply for aws_nat_gateway.nat
+2026-01-25T18:38:58.635-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting EC2 NAT Gateway: nat-02eeb11cccef06a44
+2026-01-25T18:39:04.563-0600 [INFO]  Starting apply for aws_subnet.public_b
+2026-01-25T18:39:04.564-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Subnet: tf_req_id=cccb21e4-964e-1968-fd1a-27916889bab1 tf_resource_type=aws_subnet tf_aws.resource_attribute.id=subnet-0e45f73b325a0e167 tf_mux_provider="*schema.GRPCProviderServer" tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ApplyResourceChange @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_subnet.go:333 @module=aws timestamp=2026-01-25T18:39:04.564-0600
+2026-01-25T18:39:59.726-0600 [INFO]  Starting apply for aws_internet_gateway.igw
+2026-01-25T18:39:59.726-0600 [INFO]  Starting apply for aws_eip.nat_eip
+2026-01-25T18:39:59.726-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Detaching EC2 Internet Gateway: &ec2.DetachInternetGatewayInput{InternetGatewayId:(*string)(0x317f2fd8), VpcId:(*string)(0x317f2fe0), DryRun:(*bool)(nil), noSmithyDocumentSerde:document.NoSerde{}}
+2026-01-25T18:40:00.255-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting Internet Gateway: igw-0004f46b0c45a4f85
+2026-01-25T18:40:00.333-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting EC2 EIP: eipalloc-01de5d1fc6315192d
+2026-01-25T18:40:08.396-0600 [INFO]  Starting apply for aws_subnet.public_a
+2026-01-25T18:40:08.396-0600 [INFO]  Starting apply for aws_security_group.mongo_sg
+2026-01-25T18:40:08.396-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Subnet: tf_mux_provider="*schema.GRPCProviderServer" tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ApplyResourceChange @module=aws tf_aws.resource_attribute.id=subnet-055e5a47382d4e142 tf_req_id=f419b437-b8fc-b8c5-aa20-11000f0c520c tf_resource_type=aws_subnet @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_subnet.go:333 timestamp=2026-01-25T18:40:08.396-0600
+2026-01-25T18:40:08.568-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Security Group: tf_provider_addr=registry.terraform.io/hashicorp/aws tf_rpc=ApplyResourceChange @module=aws tf_aws.resource_attribute.id=sg-0a4c1b02988104c6e tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=2682f346-697c-ea99-b812-2fd5aa6a0e2f tf_resource_type=aws_security_group vpc_id=vpc-02306d69030b15fea @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_security_group.go:366 timestamp=2026-01-25T18:40:08.568-0600
+2026-01-25T18:40:09.338-0600 [INFO]  Starting apply for aws_security_group.app_sg
+2026-01-25T18:40:09.505-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Security Group: @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_security_group.go:366 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_resource_type=aws_security_group tf_rpc=ApplyResourceChange @module=aws tf_aws.resource_attribute.id=sg-0176d52cac319577b tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=64c0d37a-0bbc-6ede-2262-fd5bf10f0216 vpc_id=vpc-02306d69030b15fea timestamp=2026-01-25T18:40:09.505-0600
+2026-01-25T18:40:10.316-0600 [INFO]  Starting apply for aws_security_group.alb_sg
+2026-01-25T18:40:10.487-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: Deleting EC2 Security Group: tf_rpc=ApplyResourceChange @caller=github.com/hashicorp/terraform-provider-aws/internal/service/ec2/vpc_security_group.go:366 tf_provider_addr=registry.terraform.io/hashicorp/aws tf_resource_type=aws_security_group vpc_id=vpc-02306d69030b15fea @module=aws tf_aws.resource_attribute.id=sg-0f0cfbed19242a8bf tf_mux_provider="*schema.GRPCProviderServer" tf_req_id=0f2b4886-3e4f-fa6e-be6d-82848d23f0fe timestamp=2026-01-25T18:40:10.487-0600
+2026-01-25T18:40:11.235-0600 [INFO]  Starting apply for aws_vpc.main
+2026-01-25T18:40:11.236-0600 [INFO]  provider.terraform-provider-aws_v6.28.0_x5.exe: [INFO] Deleting EC2 VPC: vpc-02306d69030b15fea
+2026-01-25T18:40:12.053-0600 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.28.0/windows_386/terraform-provider-aws_v6.28.0_x5.exe id=17116
